@@ -3,7 +3,7 @@ interface Props {
   children: React.ReactNode;
 }
 
-/** Chrome browser palsu: 3 dot + address bar (identik dengan versi HTML). */
+/** Fake browser chrome: 3 dots + address bar (identical to the HTML version). */
 export default function BrowserFrame({ url, children }: Props) {
   return (
     <div className="browser">

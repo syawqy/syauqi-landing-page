@@ -8,7 +8,7 @@ import CtaContact from '../components/CtaContact';
 import { usePageTitle } from '../hooks/usePageTitle';
 
 export default function HomePage() {
-  usePageTitle('Syauqi Fuadi · Jasa IT Consulting & Web Development untuk Bisnis Berkembang');
+  usePageTitle('Syauqi Fuadi · IT Consulting & Web Development for Growing Businesses');
   return (
     <main>
       <Hero />

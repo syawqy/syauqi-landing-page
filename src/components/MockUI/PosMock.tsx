@@ -2,37 +2,37 @@ import { useMemo, useState } from 'react';
 import { DemoTag } from './DashboardMock';
 import { trackEvent } from '../../lib/analytics';
 
-type Cat = 'Semua' | 'Kopi' | 'Non-Kopi' | 'Snack';
-interface Product { emoji: string; name: string; price: number; cat: Exclude<Cat, 'Semua'> }
+type Cat = 'All' | 'Coffee' | 'Non-Coffee' | 'Snack';
+interface Product { emoji: string; name: string; price: number; cat: Exclude<Cat, 'All'> }
 
 const PRODUCTS: Product[] = [
-  { emoji: '☕', name: 'Americano', price: 18, cat: 'Kopi' },
-  { emoji: '🥛', name: 'Latte', price: 22, cat: 'Kopi' },
-  { emoji: '🍵', name: 'Matcha', price: 25, cat: 'Non-Kopi' },
-  { emoji: '🍞', name: 'Roti Bakar', price: 15, cat: 'Snack' },
-  { emoji: '🍟', name: 'Kentang', price: 18, cat: 'Snack' },
-  { emoji: '🧋', name: 'Milk Tea', price: 20, cat: 'Non-Kopi' },
+  { emoji: '☕', name: 'Americano', price: 18, cat: 'Coffee' },
+  { emoji: '🥛', name: 'Latte', price: 22, cat: 'Coffee' },
+  { emoji: '🍵', name: 'Matcha', price: 25, cat: 'Non-Coffee' },
+  { emoji: '🍞', name: 'Toast', price: 15, cat: 'Snack' },
+  { emoji: '🍟', name: 'Fries', price: 18, cat: 'Snack' },
+  { emoji: '🧋', name: 'Milk Tea', price: 20, cat: 'Non-Coffee' },
 ];
 
 const CATS: { label: Cat; cls: string }[] = [
-  { label: 'Semua', cls: 'pill-green' },
-  { label: 'Kopi', cls: 'pill-amber' },
-  { label: 'Non-Kopi', cls: 'pill-blue' },
+  { label: 'All', cls: 'pill-green' },
+  { label: 'Coffee', cls: 'pill-amber' },
+  { label: 'Non-Coffee', cls: 'pill-blue' },
   { label: 'Snack', cls: 'pill-red' },
 ];
 
 interface CartLine { name: string; price: number; qty: number }
 
 export default function PosMock() {
-  const [cat, setCat] = useState<Cat>('Semua');
+  const [cat, setCat] = useState<Cat>('All');
   const [cart, setCart] = useState<CartLine[]>([
     { name: 'Americano', price: 18, qty: 2 },
-    { name: 'Roti Bakar', price: 15, qty: 1 },
+    { name: 'Toast', price: 15, qty: 1 },
     { name: 'Milk Tea', price: 20, qty: 1 },
   ]);
   const [paid, setPaid] = useState(false);
 
-  const visible = PRODUCTS.filter(p => cat === 'Semua' || p.cat === cat);
+  const visible = PRODUCTS.filter(p => cat === 'All' || p.cat === cat);
   const total = useMemo(() => cart.reduce((s, l) => s + l.price * l.qty, 0), [cart]);
 
   const add = (p: Product) => {
@@ -59,8 +59,8 @@ export default function PosMock() {
   return (
     <div className="ui" style={{ position: 'relative' }}>
       <div className="ui-topbar">
-        <div className="ui-brand"><span className="ui-logo" />Kasir Kedai Kopi Nusantara</div>
-        <span className="pill-blue">Shift: Budi · Kasir 1</span>
+        <div className="ui-brand"><span className="ui-logo" />POS · Kedai Kopi Nusantara</div>
+        <span className="pill-blue">Shift: Budi · Register 1</span>
       </div>
       <div className="pos-wrap" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', minHeight: 210 }}>
         <div style={{ padding: 12, borderRight: '1px solid var(--border)' }}>
@@ -89,7 +89,7 @@ export default function PosMock() {
               >
                 <div style={{ fontSize: 15 }}>{p.emoji}</div>
                 <b style={{ fontSize: 9.5, display: 'block', marginTop: 3 }}>{p.name}</b>
-                <span style={{ color: 'var(--accent)', fontSize: 9 }}>{p.price}rb</span>
+                <span style={{ color: 'var(--accent)', fontSize: 9 }}>{p.price}K</span>
               </button>
             ))}
           </div>
@@ -98,14 +98,14 @@ export default function PosMock() {
           {paid ? (
             <div style={{ textAlign: 'center', paddingTop: 46 }}>
               <div style={{ fontSize: 26 }}>✅</div>
-              <b style={{ fontSize: 12, display: 'block', marginTop: 6, color: 'var(--accent)' }}>Pembayaran Berhasil</b>
-              <span style={{ fontSize: 9.5, color: 'var(--muted)', display: 'block', marginTop: 2 }}>Struk #1042 · QRIS</span>
+              <b style={{ fontSize: 12, display: 'block', marginTop: 6, color: 'var(--accent)' }}>Payment Successful</b>
+              <span style={{ fontSize: 9.5, color: 'var(--muted)', display: 'block', marginTop: 2 }}>Receipt #1042 · QRIS</span>
             </div>
           ) : (
             <>
-              <b style={{ fontSize: 10.5 }}>Pesanan #1042 · Dine-in</b>
+              <b style={{ fontSize: 10.5 }}>Order #1042 · Dine-in</b>
               <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 5, fontSize: 9.5, color: 'var(--muted)' }}>
-                {cart.length === 0 && <span style={{ color: 'var(--muted2)' }}>Belum ada item · klik produk di kiri</span>}
+                {cart.length === 0 && <span style={{ color: 'var(--muted2)' }}>No items yet · click a product on the left</span>}
                 {cart.map(l => (
                   <div key={l.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span>{l.name}</span>
@@ -113,13 +113,13 @@ export default function PosMock() {
                       <button onClick={() => chQty(l.name, -1)} style={qtyBtn}>−</button>
                       <span>×{l.qty}</span>
                       <button onClick={() => chQty(l.name, 1)} style={qtyBtn}>+</button>
-                      <b style={{ color: 'var(--text)', minWidth: 24, textAlign: 'right' }}>{l.price * l.qty}rb</b>
+                      <b style={{ color: 'var(--text)', minWidth: 24, textAlign: 'right' }}>{l.price * l.qty}K</b>
                     </span>
                   </div>
                 ))}
               </div>
               <div style={{ borderTop: '1px dashed var(--border2)', marginTop: 9, paddingTop: 8, display: 'flex', justifyContent: 'space-between', fontWeight: 800, fontSize: 12 }}>
-                <span>Total</span><span>Rp {(total * 1000).toLocaleString('id-ID')}</span>
+                <span>Total</span><span>IDR {(total * 1000).toLocaleString('en-US')}</span>
               </div>
               <button
                 onClick={pay}
@@ -131,7 +131,7 @@ export default function PosMock() {
                   fontFamily: 'inherit',
                 }}
               >
-                Bayar · QRIS / Tunai
+                Pay · QRIS / Cash
               </button>
             </>
           )}

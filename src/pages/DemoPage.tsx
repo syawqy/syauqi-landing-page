@@ -25,12 +25,12 @@ export default function DemoPage() {
   const others = showcases.filter(s => s.slug !== slug);
 
   const titles: Record<string, string> = {
-    dashboard: 'Demo Dashboard Analytics',
-    pos: 'Demo Aplikasi Kasir (POS)',
-    ecommerce: 'Demo Toko Online',
-    booking: 'Demo Sistem Booking',
-    hris: 'Demo HRIS',
-    profile: 'Demo Company Profile',
+    dashboard: 'Analytics Dashboard Demo',
+    pos: 'POS Application Demo',
+    ecommerce: 'Online Store Demo',
+    booking: 'Booking System Demo',
+    hris: 'HRIS Demo',
+    profile: 'Company Profile Website Demo',
   };
   usePageTitle(`${titles[slug]} · Syauqi Fuadi`);
 
@@ -39,7 +39,7 @@ export default function DemoPage() {
       <div className="container">
         <Reveal>
           <div className="sec-head center" style={{ maxWidth: 720 }}>
-            <span className="eyebrow">Demo Interaktif · Data Dummy</span>
+            <span className="eyebrow">Interactive Demo · Dummy Data</span>
             <h2 className="title">{meta.headline}</h2>
             <p>{meta.desc}</p>
           </div>
@@ -49,7 +49,7 @@ export default function DemoPage() {
           <div style={{ maxWidth: 620, margin: '0 auto' }}>
             <BrowserFrame url={meta.url}><Suspense fallback={<div style={{ height: 400 }} />}><Mock /></Suspense></BrowserFrame>
             <p style={{ textAlign: 'center', color: 'var(--muted2)', fontSize: 13, marginTop: 14 }}>
-              Coba langsung: klik produk, filter data, setujui pengajuan. Semua interaksi nyata di front-end, tanpa server.
+              Try it out: click products, filter data, approve requests. Every interaction runs live in the front-end, no server needed.
             </p>
           </div>
         </Reveal>
@@ -58,7 +58,7 @@ export default function DemoPage() {
           <div className="show-row" style={{ marginTop: 64 }}>
             <div className="show-copy">
               <span className="num">{meta.num} · {meta.category}</span>
-              <h3>Fitur yang terlihat di demo ini:</h3>
+              <h3>Features shown in this demo:</h3>
               <ul className="feat-list">
                 {meta.features.map(f => <li key={f}><CheckIcon />{f}</li>)}
               </ul>
@@ -67,13 +67,13 @@ export default function DemoPage() {
               </div>
             </div>
             <div className="cta-box" style={{ padding: 'clamp(28px,4vw,44px)' }}>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, letterSpacing: '-.02em' }}>Butuh aplikasi seperti ini?</h3>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, letterSpacing: '-.02em' }}>Need an app like this?</h3>
               <p style={{ color: 'var(--muted)', fontSize: '.95rem', marginTop: 10 }}>
-                Demo ini versi dummy. Versi aslinya dibuat khusus sesuai proses bisnis Anda.
+                This demo uses dummy data. The real version is built specifically around your business processes.
               </p>
               <div className="cta-row" style={{ marginTop: 22 }}>
-                <a href={WA_LINK} className="btn btn-primary">Konsultasi Gratis</a>
-                <Link to="/" className="btn btn-ghost">Kembali ke Beranda</Link>
+                <a href={WA_LINK} className="btn btn-primary">Free Consultation</a>
+                <Link to="/" className="btn btn-ghost">Back to Home</Link>
               </div>
             </div>
           </div>
@@ -81,7 +81,7 @@ export default function DemoPage() {
 
         <Reveal>
           <div style={{ marginTop: 72 }}>
-            <span className="eyebrow">Jelajahi demo lainnya</span>
+            <span className="eyebrow">Explore other demos</span>
             <div className="chips" style={{ justifyContent: 'flex-start', marginTop: 18 }}>
               {others.map(o => (
                 <Link key={o.slug} to={`/demo/${o.slug}`} className="chip" style={{ transition: '.2s' }}>{o.category.split(' / ')[0]}</Link>

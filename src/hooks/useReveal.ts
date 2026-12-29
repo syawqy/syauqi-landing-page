@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Port perilaku scroll-reveal dari versi vanilla:
- * - elemen yang sudah in-view saat mount langsung tampil
- * - elemen lain di-observe, dapat class "in" saat masuk viewport (threshold .12)
- * - safety net: semua tampil maksimal 2.5 detik setelah load
+ * Port of the scroll-reveal behavior from the vanilla version:
+ * - elements already in view on mount are shown immediately
+ * - other elements are observed and get the "in" class when entering the viewport (threshold .12)
+ * - safety net: everything is shown at most 2.5 seconds after load
  *
- * Catatan StrictMode: effect dijalankan 2x (mount-unmount-mount).
- * Class "in" tidak pernah dicabut saat cleanup, jadi hasil akhirnya tetap benar.
+ * StrictMode note: the effect runs twice (mount-unmount-mount).
+ * The "in" class is never removed during cleanup, so the final result stays correct.
  */
 export function useReveal<T extends HTMLElement>() {
   const ref = useRef<T | null>(null);
@@ -16,7 +16,7 @@ export function useReveal<T extends HTMLElement>() {
     const el = ref.current;
     if (!el) return;
 
-    // sudah tampil (mis. remount StrictMode) · tidak perlu apa-apa
+    // already shown (e.g. StrictMode remount) · nothing to do
     if (el.classList.contains('in')) return;
 
     const r = el.getBoundingClientRect();

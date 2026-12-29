@@ -9,9 +9,9 @@ export default function WhyMe() {
         <Reveal>
           <div className="show-row" style={{ marginTop: 0, gap: 64 }}>
             <div className="show-copy">
-              <span className="eyebrow">Kenapa Syauqi Fuadi</span>
-              <h2 className="title" style={{ fontSize: 'clamp(1.6rem,3vw,2.2rem)' }}>Partner jangka panjang,<br />bukan sekadar vendor.</h2>
-              <p style={{ marginTop: 16 }}>Banyak proyek IT gagal bukan karena teknologinya, tapi karena developer-nya hilang setelah bayaran lunas. Cara saya bekerja beda:</p>
+              <span className="eyebrow">Why Syauqi Fuadi</span>
+              <h2 className="title" style={{ fontSize: 'clamp(1.6rem,3vw,2.2rem)' }}>A long-term partner,<br />not just a vendor.</h2>
+              <p style={{ marginTop: 16 }}>Many IT projects fail not because of the technology, but because the developer disappears once they have been paid. My approach is different:</p>
               <ul className="feat-list">
                 {whyPoints.map(w => (
                   <li key={w.bold}><CheckIcon /><span><b>{w.bold}</b>{w.rest}</span></li>

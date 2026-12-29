@@ -4,30 +4,30 @@ import { trackEvent } from '../../lib/analytics';
 
 interface Prod { name: string; price: string; badge: string; badgeCls: string; grad: string }
 const PRODUCTS: Prod[] = [
-  { name: 'Kemeja Parang', price: 'Rp 189rb', badge: 'Best Seller', badgeCls: 'pill-green', grad: 'linear-gradient(135deg,#7c3aed,#c084fc)' },
-  { name: 'Kain Mega Mendung', price: 'Rp 250rb', badge: 'Baru', badgeCls: 'pill-blue', grad: 'linear-gradient(135deg,#0ea5a4,#67e8f9)' },
-  { name: 'Selimut Batik', price: 'Rp 320rb', badge: '-20%', badgeCls: 'pill-red', grad: 'linear-gradient(135deg,#d97706,#fbbf24)' },
+  { name: 'Parang Shirt', price: 'IDR 189K', badge: 'Best Seller', badgeCls: 'pill-green', grad: 'linear-gradient(135deg,#7c3aed,#c084fc)' },
+  { name: 'Mega Mendung Fabric', price: 'IDR 250K', badge: 'New', badgeCls: 'pill-blue', grad: 'linear-gradient(135deg,#0ea5a4,#67e8f9)' },
+  { name: 'Batik Blanket', price: 'IDR 320K', badge: '-20%', badgeCls: 'pill-red', grad: 'linear-gradient(135deg,#d97706,#fbbf24)' },
 ];
 
-const CATS = ['Semua', 'Pakaian', 'Kain', 'Dekorasi'] as const;
+const CATS = ['All', 'Clothing', 'Fabric', 'Decor'] as const;
 
 export default function EcommerceMock() {
-  const [cat, setCat] = useState<(typeof CATS)[number]>('Semua');
+  const [cat, setCat] = useState<(typeof CATS)[number]>('All');
   const [cart, setCart] = useState(3);
 
-  // filter dummy: tiap kategori menampilkan subset berbeda
+  // dummy filter: each category shows a different subset
   const visible =
-    cat === 'Semua' ? PRODUCTS :
-    cat === 'Pakaian' ? PRODUCTS.filter(p => p.name.startsWith('Kemeja')) :
-    cat === 'Kain' ? PRODUCTS.filter(p => p.name.startsWith('Kain')) :
-    PRODUCTS.filter(p => p.name.startsWith('Selimut'));
+    cat === 'All' ? PRODUCTS :
+    cat === 'Clothing' ? PRODUCTS.filter(p => p.name.startsWith('Parang')) :
+    cat === 'Fabric' ? PRODUCTS.filter(p => p.name.startsWith('Mega')) :
+    PRODUCTS.filter(p => p.name.startsWith('Batik'));
 
   return (
     <div className="ui" style={{ position: 'relative' }}>
       <div className="ui-topbar">
         <div className="ui-brand"><span className="ui-logo" />Batik Nusantara</div>
         <div style={{ display: 'flex', gap: 10, color: 'var(--muted)', fontSize: 10, alignItems: 'center' }}>
-          <span>Katalog</span><span>Promo</span>
+          <span>Catalog</span><span>Promo</span>
           <span style={{ position: 'relative' }}>🛍<i style={{
             position: 'absolute', top: -6, right: -8, background: 'var(--accent)', color: '#05231a',
             borderRadius: 999, fontSize: 7.5, fontWeight: 800, padding: '1px 4px', fontStyle: 'normal',
@@ -50,7 +50,7 @@ export default function EcommerceMock() {
         <div style={{
           background: '#161c25', border: '1px solid var(--border)', borderRadius: 9,
           padding: '8px 11px', color: 'var(--muted2)', fontSize: 9.5, marginBottom: 11,
-        }}>🔍 Cari batik, kemeja, kaos…</div>
+        }}>🔍 Search batik, shirts, tees…</div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 9 }}>
           {visible.map(p => (
             <div key={p.name} style={{ background: '#161c25', border: '1px solid var(--border)', borderRadius: 10, overflow: 'hidden' }}>
@@ -63,7 +63,7 @@ export default function EcommerceMock() {
                   <button
                     onClick={() => { setCart(c => c + 1); trackEvent('demo_interaction', { mock: 'ecommerce', action: 'add-to-cart', value: p.name }); }}
                     style={addBtn}
-                  >+ Keranjang</button>
+                  >+ Cart</button>
                 </div>
               </div>
             </div>
@@ -73,7 +73,7 @@ export default function EcommerceMock() {
           marginTop: 10, background: '#161c25', border: '1px solid var(--border)', borderRadius: 9,
           padding: '8px 11px', display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         }}>
-          <span style={{ fontSize: 9.5, color: 'var(--muted)' }}>Gratis ongkir min. belanja Rp 300rb · Bayar pakai QRIS</span>
+          <span style={{ fontSize: 9.5, color: 'var(--muted)' }}>Free shipping on orders over IDR 300K · Pay with QRIS</span>
           <span className="pill-green" style={{ cursor: 'pointer' }}>Checkout →</span>
         </div>
       </div>

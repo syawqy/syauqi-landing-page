@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { trackPageView } from '../lib/analytics';
 
-/** Scroll ke atas saat pindah route; kalau ada hash, scroll halus ke elemennya. Sekalian kirim page view analitik. */
+/** Scroll to top on route change; if there is a hash, smoothly scroll to that element. Also sends an analytics page view. */
 export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
 

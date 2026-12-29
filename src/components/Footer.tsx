@@ -6,7 +6,7 @@ export default function Footer() {
           <span className="logo-mark" style={{ width: 26, height: 26, fontSize: 11 }}>SF</span>
           Syauqi <span style={{ color: 'var(--accent)' }}>Fuadi</span>
         </div>
-        <p>© 2026 Syauqi Fuadi · Jasa IT Consulting &amp; Web Development · Bisnis tumbuh, teknologi beres.</p>
+        <p>© 2026 Syauqi Fuadi · IT Consulting &amp; Web Development · Growing businesses, technology handled.</p>
       </div>
     </footer>
   );

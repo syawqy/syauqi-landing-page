@@ -1,8 +1,8 @@
 export const stats = [
-  { count: 40, suffix: '', label: 'Proyek selesai' },
-  { count: 98, suffix: '%', label: 'Klien puas' },
-  { count: 12, suffix: '+', label: 'Industri ditangani' },
-  { count: 5, suffix: ' thn', label: 'Rata-rata kemitraan' },
+  { count: 40, suffix: '', label: 'Projects completed' },
+  { count: 98, suffix: '%', label: 'Satisfied clients' },
+  { count: 12, suffix: '+', label: 'Industries served' },
+  { count: 5, suffix: ' yrs', label: 'Average partnership' },
 ];
 
 export const techChips = [
@@ -13,52 +13,52 @@ export const techChips = [
 export const steps = [
   {
     n: '1',
-    title: 'Dengar & Pahami',
-    desc: 'Sesi konsultasi gratis. Saya dengarkan keluhan bisnis Anda dulu, belum bicara teknologi apalagi harga.',
+    title: 'Listen & Understand',
+    desc: 'A free consultation session. I listen to your business challenges first, without jumping straight to technology or pricing.',
   },
   {
     n: '2',
-    title: 'Rancang Solusi',
-    desc: 'Saya susun proposal berisi solusi, timeline, dan biaya transparan. Revisi sampai Anda yakin, baru mulai.',
+    title: 'Design the Solution',
+    desc: 'I prepare a proposal with the solution, timeline, and transparent costs. We revise until you are confident, then we start.',
   },
   {
     n: '3',
-    title: 'Bangun & Uji',
-    desc: 'Development bertahap dengan demo berkala. Anda melihat progres nyata setiap minggu, bukan janji.',
+    title: 'Build & Test',
+    desc: 'Iterative development with regular demos. You see real progress every week, not promises.',
   },
   {
     n: '4',
-    title: 'Luncurkan & Dampingi',
-    desc: 'Pelatihan tim, pendampingan go live, dan dukungan purna jual. Saya tidak menghilang setelah serah terima.',
+    title: 'Launch & Support',
+    desc: 'Team training, go-live support, and after-sales care. I do not disappear after handover.',
   },
 ];
 
 export const whyPoints = [
-  { bold: 'Harga transparan', rest: ' · ada breakdown rinci, tanpa biaya siluman di tengah jalan' },
-  { bold: 'Kode milik Anda', rest: ' · full akses source code & server, tidak dikunci vendor' },
-  { bold: 'Bahasa manusia', rest: ' · teknologi dijelaskan dengan istilah yang Anda pahami' },
-  { bold: 'Respons cepat', rest: ' · chat dibalas maksimal 1×24 jam di hari kerja' },
+  { bold: 'Transparent pricing', rest: ' · itemized breakdown, no hidden fees along the way' },
+  { bold: 'You own the code', rest: ' · full access to source code & servers, no vendor lock-in' },
+  { bold: 'Plain language', rest: ' · technology explained in terms you actually understand' },
+  { bold: 'Fast replies', rest: ' · chats answered within 24 hours on working days' },
 ];
 
 export const whyCards = [
   {
     icon: 'check',
-    title: 'Garansi 30 Hari',
-    desc: 'Bug setelah peluncuran? Saya perbaiki gratis, tanpa drama.',
+    title: '30-Day Warranty',
+    desc: 'Bugs after launch? I fix them for free, no drama.',
   },
   {
     icon: 'lock',
-    title: 'Data Aman',
-    desc: 'Enkripsi, backup harian, dan akses berjenjang sesuai standar.',
+    title: 'Secure Data',
+    desc: 'Encryption, daily backups, and tiered access that follows standards.',
   },
   {
     icon: 'zap',
-    title: 'Cepat & Tangkas',
-    desc: 'Versi pertama biasanya tayang dalam 2 s.d. 4 minggu.',
+    title: 'Fast & Agile',
+    desc: 'The first version usually goes live in 2 to 4 weeks.',
   },
   {
     icon: 'users',
-    title: 'Pelatihan Tim',
-    desc: 'Tim Anda diajari sampai bisa, termasuk video panduan.',
+    title: 'Team Training',
+    desc: 'Your team is trained until they are confident, including video guides.',
   },
 ];

@@ -4,7 +4,7 @@ import ProcessSteps from '../components/ProcessSteps';
 import { usePageTitle } from '../hooks/usePageTitle';
 
 export default function ServicesPage() {
-  usePageTitle('Layanan · Syauqi Fuadi');
+  usePageTitle('Services · Syauqi Fuadi');
   return (
     <>
       <section className="sec" style={{ paddingTop: 140 }}>

@@ -2,9 +2,9 @@ import type { ReactNode, CSSProperties } from 'react';
 import { useReveal } from '../hooks/useReveal';
 
 /**
- * Wrapper reveal: div dengan class .reveal + animasi masuk viewport.
- * SEMUA elemen ber-animasi harus lewat sini (bukan class="reveal" langsung),
- * agar hook terpasang dan IntersectionObserver aktif.
+ * Reveal wrapper: a div with the .reveal class plus a viewport entrance animation.
+ * ALL animated elements must go through this wrapper (not class="reveal" directly),
+ * so the hook is attached and the IntersectionObserver is active.
  */
 export default function Reveal({ children, className = '', style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
   const ref = useReveal<HTMLDivElement>();

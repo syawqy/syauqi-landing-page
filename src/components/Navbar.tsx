@@ -2,16 +2,16 @@ import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 
 const menuLinks = [
-  { to: '/#karya', label: 'Contoh Karya' },
-  { to: '/#layanan', label: 'Layanan' },
-  { to: '/#proses', label: 'Cara Kerja' },
+  { to: '/#karya', label: 'Our Work' },
+  { to: '/#layanan', label: 'Services' },
+  { to: '/#proses', label: 'How It Works' },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
 
-  // auto-close saat pindah route
+  // auto-close on route change
   useEffect(() => {
     setOpen(false);
   }, [location]);
@@ -26,11 +26,11 @@ export default function Navbar() {
           <span className="logo-mark">SF</span>Syauqi <span style={{ color: 'var(--accent)' }}>Fuadi</span>
         </Link>
         <nav className="nav-links">
-          <NavLink to="/demo/dashboard">Demo Interaktif</NavLink>
-          <a href={anchorHref('#karya')}>Contoh Karya</a>
-          <NavLink to="/layanan">Layanan</NavLink>
-          <NavLink to="/tentang">Tentang</NavLink>
-          <a href={anchorHref('#kontak')} className="btn btn-primary btn-sm">Konsultasi Gratis</a>
+          <NavLink to="/demo/dashboard">Interactive Demo</NavLink>
+          <a href={anchorHref('#karya')}>Our Work</a>
+          <NavLink to="/layanan">Services</NavLink>
+          <NavLink to="/tentang">About</NavLink>
+          <a href={anchorHref('#kontak')} className="btn btn-primary btn-sm">Free Consultation</a>
         </nav>
         <button
           className="hamburger"
@@ -44,10 +44,10 @@ export default function Navbar() {
         {menuLinks.map(l => (
           <a key={l.to} href={anchorHref(l.to.slice(1))}>{l.label}</a>
         ))}
-        <Link to="/demo/dashboard">Demo Interaktif</Link>
-        <NavLink to="/layanan">Layanan</NavLink>
-        <NavLink to="/tentang">Tentang</NavLink>
-        <a href={anchorHref('kontak').startsWith('/') ? '/#kontak' : '#kontak'} style={{ color: 'var(--accent)', fontWeight: 700 }}>Konsultasi Gratis →</a>
+        <Link to="/demo/dashboard">Interactive Demo</Link>
+        <NavLink to="/layanan">Services</NavLink>
+        <NavLink to="/tentang">About</NavLink>
+        <a href={anchorHref('#kontak')} style={{ color: 'var(--accent)', fontWeight: 700 }}>Free Consultation →</a>
       </div>
     </header>
   );

@@ -41,7 +41,7 @@ function Copy({ s }: { s: (typeof showcases)[number] }) {
       <div className="show-tags">
         {s.tags.map(t => <span key={t} className="tag">{t}</span>)}
         <Link to={`/demo/${s.slug}`} className="tag" style={{ color: 'var(--accent)', borderColor: 'rgba(52,211,153,.4)', fontWeight: 700 }}>
-          Buka demo interaktif →
+          Open interactive demo →
         </Link>
       </div>
     </>
@@ -54,9 +54,9 @@ export default function ShowcaseSection() {
       <div className="container">
         <Reveal>
           <div className="sec-head center">
-            <span className="eyebrow">Contoh Karya</span>
-            <h2 className="title">Jangan bayangkan. <span className="dim">Lihat contoh UI-nya.</span></h2>
-            <p>Contoh antarmuka di bawah ini adalah dummy yang menggambarkan jenis aplikasi yang bisa saya bangun untuk bisnis Anda. Pola desainnya nyata dan sudah terbukti dipakai di lapangan.</p>
+            <span className="eyebrow">Our Work</span>
+            <h2 className="title">Skip the guesswork. <span className="dim">See the interface.</span></h2>
+            <p>The interfaces below are dummy examples showing the kinds of applications I can build for your business. The design patterns are real and already proven in the field.</p>
           </div>
         </Reveal>
         {showcases.map((s, i) => (

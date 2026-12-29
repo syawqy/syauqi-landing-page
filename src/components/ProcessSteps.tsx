@@ -7,9 +7,9 @@ export default function ProcessSteps() {
       <div className="container">
         <Reveal>
           <div className="sec-head center">
-            <span className="eyebrow">Cara Kerja</span>
-            <h2 className="title">Proses transparan. <span className="dim">Tanpa istilah teknis yang membingungkan.</span></h2>
-            <p>Anda selalu tahu proyek sedang berada di tahap apa dan kapan selesai, lengkap dengan laporan progres rutin dalam bahasa yang mudah dipahami.</p>
+            <span className="eyebrow">How It Works</span>
+            <h2 className="title">A transparent process. <span className="dim">No confusing technical jargon.</span></h2>
+            <p>You always know what stage your project is in and when it will be finished, with regular progress reports in plain language.</p>
           </div>
         </Reveal>
         <div className="steps">

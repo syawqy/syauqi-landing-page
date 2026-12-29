@@ -5,8 +5,8 @@ import { trackEvent } from '../../lib/analytics';
 interface Request { id: number; who: string; what: string; status: 'pending' | 'approved' | 'rejected' }
 
 const INITIAL: Request[] = [
-  { id: 1, who: 'Siti · Marketing', what: 'izin 1 hari (acara keluarga)', status: 'pending' },
-  { id: 2, who: 'Rudi · Gudang', what: 'lembur 3 jam (18 Agu)', status: 'pending' },
+  { id: 1, who: 'Siti · Marketing', what: '1-day leave (family event)', status: 'pending' },
+  { id: 2, who: 'Rudi · Warehouse', what: 'overtime 3 hrs (Aug 18)', status: 'pending' },
 ];
 
 export default function HrisMock() {
@@ -24,12 +24,12 @@ export default function HrisMock() {
     <div className="ui" style={{ position: 'relative' }}>
       <div className="ui-topbar">
         <div className="ui-brand"><span className="ui-logo" />HRIS Sentosa Group</div>
-        <span className="pill-blue">Kamis, 21 Agu</span>
+        <span className="pill-blue">Thu, Aug 21</span>
       </div>
       <div style={{ padding: 12, display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 10, marginBottom: 10 }}>
-        <Stat label="Hadir" value="142" color="var(--accent)" />
-        <Stat label="Izin / Cuti" value={String(8 + done.filter(r => r.status === 'approved').length)} color="#fbbf24" />
-        <Stat label="Belum Absen" value="4" color="#f87171" />
+        <Stat label="Present" value="142" color="var(--accent)" />
+        <Stat label="Leave" value={String(8 + done.filter(r => r.status === 'approved').length)} color="#fbbf24" />
+        <Stat label="Not checked in" value="4" color="#f87171" />
       </div>
       <div style={{ padding: '0 12px 12px', display: 'flex', flexDirection: 'column', gap: 7 }}>
         {pending.map(r => (
@@ -40,8 +40,8 @@ export default function HrisMock() {
           }}>
             <span><b>{r.who}</b> · {r.what}</span>
             <span style={{ display: 'flex', gap: 5 }}>
-              <button className="pill-green" style={btn} onClick={() => decide(r.id, 'approved')}>Setujui</button>
-              <button className="pill-red" style={btn} onClick={() => decide(r.id, 'rejected')}>Tolak</button>
+              <button className="pill-green" style={btn} onClick={() => decide(r.id, 'approved')}>Approve</button>
+              <button className="pill-red" style={btn} onClick={() => decide(r.id, 'rejected')}>Reject</button>
             </span>
           </div>
         ))}
@@ -53,7 +53,7 @@ export default function HrisMock() {
           }}>
             <span style={{ color: 'var(--muted)' }}><b>{r.who}</b> · {r.what}</span>
             <span className={r.status === 'approved' ? 'pill-green' : 'pill-red'}>
-              {r.status === 'approved' ? 'Disetujui ✓' : 'Ditolak ✕'}
+              {r.status === 'approved' ? 'Approved ✓' : 'Rejected ✕'}
             </span>
           </div>
         ))}
@@ -63,8 +63,8 @@ export default function HrisMock() {
             background: '#161c25', border: '1px dashed rgba(52,211,153,.4)', borderRadius: 9,
             padding: '8px 11px', fontSize: 10,
           }}>
-            <span style={{ color: 'var(--muted)' }}>Payroll Agustus siap diproses · 154 karyawan</span>
-            <span className="pill-green">Proses →</span>
+            <span style={{ color: 'var(--muted)' }}>August payroll ready to process · 154 employees</span>
+            <span className="pill-green">Process →</span>
           </div>
         )}
       </div>

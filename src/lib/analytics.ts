@@ -1,13 +1,13 @@
 /**
- * Lapisan analitik provider-agnostic.
+ * Provider-agnostic analytics layer.
  *
- * Provider aktif dikontrol lewat env Vite (di-set di Netlify → Site settings
- * → Environment variables, atau file .env lokal):
+ * The active provider is controlled by Vite env vars (set in Netlify → Site settings
+ * → Environment variables, or in a local .env file):
  *   VITE_GA_ID      = G-XXXXXXXXXX        → Google Analytics 4 aktif
  *   VITE_UMAMI_SRC  = https://.../script.js  (URL script Umami)
  *   VITE_UMAMI_ID   = <website-id-umami>
  *
- * Kalau keduanya kosong → semua no-op, halaman tetap jalan normal.
+ * If they are all empty, every call is a no-op and the page still works normally.
  */
 
 declare global {
@@ -21,10 +21,10 @@ declare global {
 }
 
 export type AnalyticsEvent =
-  | 'cta_whatsapp'       // klik tombol Chat WhatsApp / Konsultasi Gratis ke WA
-  | 'cta_email'          // klik alamat email
-  | 'view_demo'          // buka halaman demo interaktif
-  | 'demo_interaction';  // mainkan kontrol di dalam mockup
+  | 'cta_whatsapp'       // click the WhatsApp chat / Free Consultation button
+  | 'cta_email'          // click an email address
+  | 'view_demo'          // open an interactive demo page
+  | 'demo_interaction';  // use a control inside a mockup
 
 type Payload = Record<string, string | number | boolean>;
 
@@ -39,7 +39,7 @@ function umamiCfg() {
   };
 }
 
-/** Suntik script provider ke <head> · dipanggil sekali dari main.tsx. */
+/** Inject provider scripts into <head> · called once from main.tsx. */
 export function initAnalytics() {
   const ga = gaId();
   if (ga && !document.querySelector(`script[src*="googletagmanager"]`)) {
@@ -66,16 +66,16 @@ export function initAnalytics() {
   }
 }
 
-/** Page view manual — wajib untuk SPA karena ganti route tidak memuat ulang dokumen. */
+/** Manual page view — required for the SPA because route changes do not reload the document. */
 export function trackPageView(path: string, title?: string) {
   const ga = gaId();
   if (window.gtag && ga) {
     window.gtag('config', ga, { page_path: path, page_title: title });
   }
-  // Umami melacak page view otomatis via history API.
+  // Umami tracks page views automatically via the history API.
 }
 
-/** Kirim event konversi ke semua provider yang aktif. */
+/** Send conversion events to all active providers. */
 export function trackEvent(name: AnalyticsEvent, payload: Payload = {}) {
   if (window.gtag) window.gtag('event', name, payload);
   if (window.umami) window.umami.track(name, payload);

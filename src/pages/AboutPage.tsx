@@ -6,23 +6,23 @@ import { whyPoints } from '../data/content';
 import { usePageTitle } from '../hooks/usePageTitle';
 
 const facts = [
-  { k: 'Fokus', v: 'IT consulting & web development untuk UMKM sampai perusahaan' },
-  { k: 'Pengalaman', v: '5+ tahun membangun sistem internal, POS, HRIS, e-commerce, dan company profile' },
-  { k: 'Cara kerja', v: 'Langsung satu pintu: konsultasi, desain, development, pelatihan, perawatan' },
-  { k: 'Komunikasi', v: 'Bahasa manusia, laporan progres rutin, respons maksimal 1×24 jam di hari kerja' },
+  { k: 'Focus', v: 'IT consulting & web development for small businesses through enterprises' },
+  { k: 'Experience', v: '5+ years building internal systems, POS, HRIS, e-commerce, and company profile websites' },
+  { k: 'How I work', v: 'One point of contact: consultation, design, development, training, and maintenance' },
+  { k: 'Communication', v: 'Plain language, regular progress reports, replies within 24 hours on working days' },
 ];
 
 export default function AboutPage() {
-  usePageTitle('Tentang · Syauqi Fuadi');
+  usePageTitle('About · Syauqi Fuadi');
   return (
     <>
       <section className="sec" style={{ paddingTop: 140 }}>
         <div className="container">
           <Reveal>
             <div className="sec-head center" style={{ maxWidth: 720 }}>
-              <span className="eyebrow">Tentang Saya</span>
-              <h2 className="title">Halo, saya <span className="grad">Syauqi Fuadi</span>.</h2>
-              <p>IT consultant &amp; web developer. Saya membantu bisnis bekerja lebih cepat, menjual lebih banyak, dan mengambil keputusan berbasis data melalui aplikasi web yang dirancang khusus untuk kebutuhan Anda.</p>
+              <span className="eyebrow">About Me</span>
+              <h2 className="title">Hi, I am <span className="grad">Syauqi Fuadi</span>.</h2>
+              <p>IT consultant &amp; web developer. I help businesses work faster, sell more, and make data-driven decisions through web applications designed specifically for their needs.</p>
             </div>
           </Reveal>
 
@@ -40,9 +40,9 @@ export default function AboutPage() {
           <Reveal>
             <div className="show-row" style={{ marginTop: 72 }}>
               <div className="show-copy">
-                <span className="eyebrow">Prinsip Kerja</span>
+                <span className="eyebrow">How I Work</span>
                 <h3 style={{ fontSize: 'clamp(1.35rem,2.4vw,1.8rem)', fontWeight: 800, letterSpacing: '-.025em', lineHeight: 1.2 }}>
-                  Partner jangka panjang,<br />bukan sekadar vendor.
+                  A long-term partner,<br />not just a vendor.
                 </h3>
                 <ul className="feat-list">
                   {whyPoints.map(w => (

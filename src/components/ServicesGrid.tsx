@@ -7,16 +7,16 @@ export default function ServicesGrid({ extended = false }: { extended?: boolean 
     <>
       <Reveal>
         <div className="sec-head">
-          <span className="eyebrow">Layanan</span>
+          <span className="eyebrow">Services</span>
           <h2 className="title">
             {extended
-              ? 'Enam layanan, satu penanggung jawab.'
-              : 'Satu orang untuk semua kebutuhan digital bisnis Anda.'}
+              ? 'Six services, one point of accountability.'
+              : 'One person for all your business digital needs.'}
           </h2>
           <p>
             {extended
-              ? 'Setiap layanan punya scope jelas, timeline transparan, dan satu orang yang mempertanggungjawabkan hasilnya: saya.'
-              : 'Dari konsultasi strategi sampai aplikasi jalan, semuanya saya tangani sendiri. Anda tidak perlu pusing koordinasi banyak vendor.'}
+              ? 'Every service has a clear scope, a transparent timeline, and one person accountable for the results: me.'
+              : 'From strategy consultation to a running application, I handle everything myself. You do not need to juggle multiple vendors.'}
           </p>
         </div>
       </Reveal>

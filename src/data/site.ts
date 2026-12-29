@@ -6,4 +6,4 @@ export const SITE = {
 } as const;
 
 export const WA_LINK =
-  'https://wa.me/6281318134471?text=Halo%20Syauqi%2C%20saya%20ingin%20konsultasi%20tentang%20digitalisasi%20bisnis';
+  'https://wa.me/6281318134471?text=Hi%20Syauqi%2C%20I%27d%20like%20to%20consult%20about%20business%20digitalization';

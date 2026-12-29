@@ -7,32 +7,32 @@ export interface Service {
 export const services: Service[] = [
   {
     icon: 'bulb',
-    title: 'Konsultasi IT & Digitalisasi',
-    desc: 'Saya pelajari alur kerja bisnis Anda, temukan titik lambat, lalu susun roadmap teknologi yang realistis sesuai budget. Bukan sekadar jualan software mahal.',
+    title: 'IT Consulting & Digitalization',
+    desc: 'I study your business workflows, find the bottlenecks, and draw up a realistic technology roadmap within your budget. Not just selling expensive software.',
   },
   {
     icon: 'window',
-    title: 'Pengembangan Web App Custom',
-    desc: 'Dashboard, POS, HRIS, booking, toko online. Dibangun dari nol sesuai proses bisnis Anda, lengkap dengan pelatihan tim dan dokumentasi.',
+    title: 'Custom Web App Development',
+    desc: 'Dashboards, POS, HRIS, booking, online stores. Built from scratch around your business processes, with team training and documentation.',
   },
   {
     icon: 'globe',
-    title: 'Website Company Profile & Landing Page',
-    desc: 'Website cepat, elegan, dan SEO friendly yang mengubah pengunjung menjadi pelanggan, plus integrasi WhatsApp dan Google Analytics.',
+    title: 'Company Profile Website & Landing Page',
+    desc: 'Fast, elegant, SEO-friendly websites that turn visitors into customers, plus WhatsApp and Google Analytics integration.',
   },
   {
     icon: 'shield',
-    title: 'Modernisasi Sistem Lama',
-    desc: 'Masih pakai Excel atau software usang? Saya migrasikan data dan alur kerja Anda ke sistem modern tanpa menghentikan operasional sehari pun.',
+    title: 'Legacy System Modernization',
+    desc: 'Still running on Excel or outdated software? I migrate your data and workflows to a modern system without a single day of downtime.',
   },
   {
     icon: 'wrench',
-    title: 'Integrasi & Otomatisasi',
-    desc: 'Hubungkan sistem yang ada: notifikasi WhatsApp otomatis, sinkron marketplace, ekspor pembukuan, API pihak ketiga. Pekerjaan manual berulang saya otomatisasi.',
+    title: 'Integration & Automation',
+    desc: 'Connect your existing systems: automatic WhatsApp notifications, marketplace sync, accounting exports, third-party APIs. I automate repetitive manual work.',
   },
   {
     icon: 'chart',
-    title: 'Perawatan & Dukungan Berkelanjutan',
-    desc: 'Sistem saya pantau setelah serah terima: backup harian, update keamanan, dan perbaikan bug cepat. Anda fokus jualan, saya jaga sistemnya.',
+    title: 'Ongoing Maintenance & Support',
+    desc: 'I monitor your system after handover: daily backups, security updates, and quick bug fixes. You focus on selling, I keep the system running.',
   },
 ];
